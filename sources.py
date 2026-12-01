@@ -1,5 +1,5 @@
 """
-Lead sources for Maps Lead Finder. Every source returns rows in the same format
+Lead sources for Google Maps Lead Scraper. Every source returns rows in the same format
 as Google Maps, so the same verify + score + export works for all of them.
 
   google_maps  - Google Maps (Playwright).           Worldwide.  Google's terms forbid scraping.

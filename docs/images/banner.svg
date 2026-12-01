@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Maps Lead Extractor banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Google Maps Lead Scraper banner">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#16181f"/><stop offset="1" stop-color="#2b1a10"/>
@@ -32,7 +32,7 @@
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <rect x="985" y="70" width="86" height="26" rx="13" fill="#ffd8d8"/>
     <text x="1028" y="88" font-size="14" font-weight="700" fill="#c92a2a" text-anchor="middle">HOT 65</text>
-    <text x="60" y="118" font-size="54" font-weight="800" fill="#ffffff">Maps Lead Extractor</text>
+    <text x="60" y="118" font-size="54" font-weight="800" fill="#ffffff">Google Maps Lead Scraper</text>
     <text x="62" y="160" font-size="22" fill="#c9ced8">Find local businesses, verify them, and score who needs a website.</text>
     <g font-size="15" font-weight="600">
       <rect x="62" y="190" width="132" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>

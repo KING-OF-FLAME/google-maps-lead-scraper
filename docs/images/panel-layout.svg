@@ -7,7 +7,7 @@
   <!-- header -->
   <rect width="1280" height="52" rx="14" fill="#ffffff"/><rect y="38" width="1280" height="14" fill="#ffffff"/>
   <line x1="0" y1="52" x2="1280" y2="52" stroke="#e3e6eb"/>
-  <text x="22" y="33" font-size="18" font-weight="700" fill="#1d2330">Maps Lead Finder</text>
+  <text x="22" y="33" font-size="18" font-weight="700" fill="#1d2330">Google Maps Lead Scraper</text>
   <text x="196" y="32" font-size="12" fill="#6b7280">20261201_164100_dentist_leeds</text>
   <rect x="1160" y="15" width="98" height="24" rx="12" fill="#fff1e8"/><text x="1209" y="32" font-size="12" font-weight="700" fill="#e8590c" text-anchor="middle">running</text>
 

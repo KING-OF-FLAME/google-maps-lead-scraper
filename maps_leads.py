@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Maps Lead Finder - free Google Maps lead scraper + verifier.
+Google Maps Lead Scraper - free Google Maps lead scraper + verifier.
 
 Two stages:
   1. scrape  : opens Google Maps in a real Chromium (Playwright), searches,

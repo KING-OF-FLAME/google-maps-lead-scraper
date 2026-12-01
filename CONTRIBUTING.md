@@ -1,4 +1,4 @@
-# Contributing to Maps Lead Extractor
+# Contributing to Google Maps Lead Scraper
 
 Thanks for helping. Bug reports, new sources, selector fixes, docs and translations are all welcome.
 
@@ -12,8 +12,8 @@ Thanks for helping. Bug reports, new sources, selector fixes, docs and translati
 ## Development setup
 
 ```bash
-git clone https://github.com/<your-username>/maps-lead-extractor.git
-cd maps-lead-extractor
+git clone https://github.com/<your-username>/google-maps-lead-scraper.git
+cd google-maps-lead-scraper
 python -m pip install -r requirements.txt
 python -m playwright install chromium
 python admin_panel.py

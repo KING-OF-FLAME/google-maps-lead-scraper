@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Maps Lead Finder - Admin Panel (runs only on your own computer).
+Google Maps Lead Scraper - Admin Panel (runs only on your own computer).
 
     python admin_panel.py            -> opens http://127.0.0.1:8765 in your browser
 
@@ -312,7 +312,7 @@ def main():
         print(f"Or start on another port:  python admin_panel.py {port + 1}")
         return
     url = f"http://{HOST}:{port}"
-    print(f"Maps Lead Finder panel running at {url}  (close this window to stop it)")
+    print(f"Google Maps Lead Scraper panel running at {url}  (close this window to stop it)")
     if "--no-browser" not in sys.argv:
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
