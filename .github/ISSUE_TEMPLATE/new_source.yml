@@ -1,0 +1,25 @@
+name: New source request
+description: Suggest another public business directory to scrape
+labels: [new source]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site name and country
+      placeholder: Example Directory (Canada)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Listings and contact details are visible without logging in
+          required: true
+        - label: The site does not show a CAPTCHA or bot check for normal browsing
+          required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: What data does it show?
+      placeholder: name, phone, website, address, rating ...

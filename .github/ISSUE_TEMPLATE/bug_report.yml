@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command or panel settings
+      placeholder: python maps_leads.py "dentist" --location "Pune" --max 30
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source
+      options: [Google Maps, OpenStreetMap, YellowPages]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and Python version
+      placeholder: Windows 11, Python 3.12
+  - type: textarea
+    id: log
+    attributes:
+      label: Log output or screenshot
+      description: Paste the end of the log or attach a screenshot of the live view. Remove any personal data first.

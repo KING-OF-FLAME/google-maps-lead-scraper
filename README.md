@@ -1,21 +1,28 @@
 <div align="center">
 
-<img src="docs/images/banner.svg" alt="Maps Lead Extractor: find local businesses, verify them, and score who needs a website" width="100%">
+<img src="docs/images/banner.svg" alt="Google Maps scraper and lead generator: find local businesses, verify them, and score who needs a website" width="100%">
 
-<br>
+# Google Maps Scraper & Lead Generator (Free, Python, No API Key)
+
+**Extract business leads from Google Maps** (name, phone, website, email, rating, reviews, address) to **CSV / Excel**,
+**verify** every lead and **score** which businesses need a new website. Also scrapes **OpenStreetMap** and **YellowPages**.
+Runs locally with **Python + Playwright**, with a **live admin panel** so you can watch the browser work.
+
+[![GitHub stars](https://img.shields.io/github/stars/KING-OF-FLAME/maps-lead-extractor?style=social)](https://github.com/KING-OF-FLAME/maps-lead-extractor/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/KING-OF-FLAME/maps-lead-extractor?style=social)](https://github.com/KING-OF-FLAME/maps-lead-extractor/network/members)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-browser%20automation-2EAD33?logo=playwright&logoColor=white)
 ![No API key](https://img.shields.io/badge/API%20key-not%20needed-success)
 ![Cost](https://img.shields.io/badge/cost-free-brightgreen)
 ![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-lightgrey)
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff8a3d)](CONTRIBUTING.md)
+![Last commit](https://img.shields.io/github/last-commit/KING-OF-FLAME/maps-lead-extractor)
 
-**A free, local lead finder for web agencies and freelancers.**
-Search a niche in a city, collect businesses from **Google Maps**, **OpenStreetMap** or **YellowPages**,
-**verify** every lead and **score** how badly it needs a new website. Watch the browser work live from a web admin panel.
+[Quick start](#-quick-start-windows) · [Admin panel](#-admin-panel) · [Command line](#-command-line) · [Sources](#-sources) · [Verification](#-what-verified-means) · [Scoring](#-lead-score) · [FAQ](#-faq) · [Contributing](#-contributing)
 
-[Quick start](#-quick-start-windows) · [Admin panel](#-admin-panel) · [Command line](#-command-line) · [Sources](#-sources) · [Verification](#-what-verified-means) · [Scoring](#-lead-score) · [Creator](#-creator--maintainer)
+⭐ **If this saves you time, star the repo.** It helps other freelancers and agencies find it.
 
 </div>
 
@@ -34,6 +41,27 @@ Search a niche in a city, collect businesses from **Google Maps**, **OpenStreetM
 <img src="docs/images/panel-layout.svg" alt="Illustration of the admin panel: search form, filters, live browser view with an orange box on the listing being read, progress, live log and scored results table" width="100%">
 
 <sub>Illustration of the panel's layout. The businesses shown are made-up demo data, not a real search.</sub>
+
+---
+
+## 🎯 Who it's for
+
+- 🧑‍💻 **Web designers and agencies** looking for local businesses with no website, a broken one or an outdated one
+- 📈 **Digital marketers and SEO freelancers** building local prospect lists by niche and city
+- 🤝 **Sales and B2B teams** who need verified phone numbers and public emails for outreach
+- 🎓 **Students and researchers** studying local businesses with open data from OpenStreetMap
+
+## 🆚 Why this tool
+
+| | Manual copy-paste | Paid scraping APIs / data tools | **Maps Lead Extractor** |
+|---|:---:|:---:|:---:|
+| Cost | free, but slow | monthly fee or credits | **free, open source** |
+| API key or account | no | yes | **no** |
+| Runs on your own computer | yes | no, their servers | **yes** |
+| Phone validation + MX email check | no | sometimes | **yes** |
+| Scores who needs a website | no | rarely | **yes, 0-100 with reasons** |
+| Watch the browser live | no | no | **yes, admin panel** |
+| Extra open-data source | no | rarely | **OpenStreetMap built in** |
 
 ---
 
@@ -335,7 +363,10 @@ maps-lead-extractor/
 ├── start_panel.bat    # Windows: double-click to open the panel
 ├── run_example.bat    # Windows: sample command-line run
 ├── requirements.txt   # playwright · requests · beautifulsoup4 · phonenumbers · dnspython · openpyxl
-└── docs/images/       # README graphics and screenshots
+├── docs/images/       # README graphics, screenshots, social preview
+├── .github/           # issue and pull request templates
+├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CHANGELOG.md
+└── LICENSE            # MIT
 ```
 
 ---
@@ -377,7 +408,78 @@ maps-lead-extractor/
 - [x] OpenStreetMap and YellowPages sources
 - [ ] More no-login sources
 - [ ] Real panel screenshots and a demo GIF
+- [ ] Docker image and a one-file Windows release
 - [ ] Optional scheduled runs
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>Is this Google Maps scraper free?</b></summary>
+
+Yes. It is open source under the MIT license, with no paid plan, credits or sign-up. You only need Python.
+</details>
+
+<details>
+<summary><b>Do I need a Google Maps API key?</b></summary>
+
+No. It reads the public Google Maps website with Playwright, like a person scrolling the results. The OpenStreetMap source uses the free Overpass API, which also needs no key.
+</details>
+
+<details>
+<summary><b>Can it extract emails from Google Maps?</b></summary>
+
+Google Maps listings rarely show emails, so the tool visits each business website (homepage and up to 3 contact or about pages), collects public emails and checks that the email domain has a mail server (MX record). It never sends an email.
+</details>
+
+<details>
+<summary><b>How many leads can I get per search?</b></summary>
+
+Up to 120 listings per run, 30 by default. Smaller runs with <code>--slow 2</code> are gentler and less likely to hit a bot check.
+</details>
+
+<details>
+<summary><b>Which countries does it work in?</b></summary>
+
+Google Maps and OpenStreetMap work worldwide. YellowPages covers the USA. Set <code>--country</code> (IN, GB, US, AU, AE ...) so phone numbers are validated for the right country.
+</details>
+
+<details>
+<summary><b>Is scraping Google Maps legal?</b></summary>
+
+Google's Terms of Service do not allow scraping, and the rules on using contact data differ by country (GDPR, PECR, CAN-SPAM and others). Use small volumes at your own risk and follow your local rules. OpenStreetMap is the terms-friendly option. See <a href="#️-responsible-use">Responsible use</a>.
+</details>
+
+<details>
+<summary><b>Will it get past CAPTCHAs?</b></summary>
+
+No, on purpose. If Google shows a bot check or an "unusual traffic" page, the run stops and keeps what it collected.
+</details>
+
+<details>
+<summary><b>Does it work on Mac and Linux?</b></summary>
+
+Yes. The <code>.bat</code> files are a Windows shortcut; on macOS or Linux run <code>python3 admin_panel.py</code>.
+</details>
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome: new no-login sources, better selectors when a site changes its layout, translations, docs and bug fixes.
+
+1. **Fork** the repo and create a branch: `git checkout -b feature/my-source`
+2. Make your change and test it with a small run (`--max 10`)
+3. Open a **pull request** describing what changed
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Good places to start: issues labelled `good first issue`, or adding a source in `sources.py`.
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#KING-OF-FLAME/maps-lead-extractor&Date">
+  <img src="https://api.star-history.com/svg?repos=KING-OF-FLAME/maps-lead-extractor&type=Date" alt="Star history chart" width="600">
+</a>
 
 ---
 
