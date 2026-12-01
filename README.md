@@ -1,90 +1,210 @@
-# Maps Lead Extractor
+<div align="center">
 
-**Free, local lead finder for agencies and freelancers.** Search a niche in a city ("dentist in Leeds"), collect the businesses from Google Maps, OpenStreetMap or YellowPages, then **verify** every lead and **score** how badly it needs a new website.
+<img src="docs/images/banner.svg" alt="Maps Lead Extractor: find local businesses, verify them, and score who needs a website" width="100%">
 
-No paid API. No API key. No AI model. Just Python + Playwright, running on your own computer, with a web admin panel where you can **watch the browser work live**.
+<br>
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Playwright](https://img.shields.io/badge/browser-Playwright-2EAD33) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Platform](https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-browser%20automation-2EAD33?logo=playwright&logoColor=white)
+![No API key](https://img.shields.io/badge/API%20key-not%20needed-success)
+![Cost](https://img.shields.io/badge/cost-free-brightgreen)
+![Platform](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-supported-lightgrey)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
----
+**A free, local lead finder for web agencies and freelancers.**
+Search a niche in a city, collect businesses from **Google Maps**, **OpenStreetMap** or **YellowPages**,
+**verify** every lead and **score** how badly it needs a new website. Watch the browser work live from a web admin panel.
 
-## Contents
+[Quick start](#-quick-start-windows) · [Admin panel](#-admin-panel) · [Command line](#-command-line) · [Sources](#-sources) · [Verification](#-what-verified-means) · [Scoring](#-lead-score) · [Creator](#-creator--maintainer)
 
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Quick start (Windows)](#quick-start-windows)
-- [Admin panel](#admin-panel)
-- [Command line](#command-line)
-- [Sources](#sources)
-- [What "verified" means](#what-verified-means)
-- [Lead score](#lead-score)
-- [Output columns](#output-columns)
-- [Project structure](#project-structure)
-- [Responsible use](#responsible-use)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
+</div>
 
 ---
 
-## Features
+## 📸 Screenshots
 
-- **3 sources, one format**: Google Maps (worldwide), OpenStreetMap via the free Overpass API (worldwide, open data), YellowPages.com (USA)
-- **Admin panel** in your browser at `http://127.0.0.1:8765`, no extra packages needed
-- **Live browser view**: see the page the scraper is on, the current URL and step, with an orange outline on the name, phone, website and address it is reading
-- **Run modes**: live view in the panel, a **real visible Chrome window**, background only, or plain command line
-- **Verification**: dedupe, phone validation (E.164, mobile vs landline), website checks (loads? HTTPS? mobile-friendly? outdated? parked? only a Facebook page?), public email from the website + MX record check
-- **Lead score** 0-100 with HOT / WARM / COLD and a plain reason for every lead
-- **Filters**: rating, reviews, website status, phone type, email/MX, label, verified, hide closed, text search
-- **Exports**: CSV (opens cleanly in Excel), colour-coded Excel, filtered CSV, raw JSON backup
-- **Past runs** saved locally, a **Stop** button that keeps what was collected
-- **Polite by default**: random delays, a hard cap of 120 listings per run, and it **stops at bot checks** instead of trying to get past them
+**A real run on Windows** (`dentist` in `London`, 30 listings, Google Maps):
 
-## How it works
+<img src="docs/images/cli-run-london.png" alt="Terminal output of a real run: 30 London dental practices with phone numbers and websites, one marked NO WEBSITE" width="100%">
+
+<sub>Each line is one business: position, name, phone, website. Listing 16 shows **NO WEBSITE**, which is exactly the kind of lead this tool is built to find. Then the verify step checks every website and email.</sub>
+
+**The admin panel** (layout illustration with demo data):
+
+<img src="docs/images/panel-layout.svg" alt="Illustration of the admin panel: search form, filters, live browser view with an orange box on the listing being read, progress, live log and scored results table" width="100%">
+
+<sub>Illustration of the panel's layout. The businesses shown are made-up demo data, not a real search.</sub>
+
+---
+
+## ✨ Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🗺️ 3 sources
+Google Maps (worldwide), OpenStreetMap via the free Overpass API (worldwide, open data), YellowPages.com (USA). One common lead format for all.
+
+</td>
+<td width="33%" valign="top">
+
+### 👀 Live browser view
+See the page the scraper is on, the current URL and step, with an **orange outline** on the name, phone, website and address it is reading.
+
+</td>
+<td width="33%" valign="top">
+
+### 🖥️ 4 run modes
+Live view in the panel · a **real visible Chrome window** · background only · plain command line.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### ✅ Verification
+Dedupe, phone validation (E.164, mobile vs landline), website health checks, public email from the site + **MX record** check.
+
+</td>
+<td valign="top">
+
+### 🔥 Lead score
+0-100 with **HOT / WARM / COLD** and a plain-English reason for every lead, ready to personalise outreach.
+
+</td>
+<td valign="top">
+
+### 🎛️ Filters
+Rating, reviews, website status, phone type, email / MX, label, verified only, hide closed, text search.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 📤 Exports
+CSV that opens cleanly in Excel, colour-coded `.xlsx`, filtered CSV from the panel, raw JSON backup.
+
+</td>
+<td valign="top">
+
+### 🗂️ Past runs
+Every run saved locally in `runs/`. Reopen, filter and download any time. **Stop** keeps what was collected.
+
+</td>
+<td valign="top">
+
+### 🛡️ Polite by default
+Random delays, a cap of 120 listings per run, and it **stops at bot checks** instead of trying to get past them.
+
+</td>
+</tr>
+</table>
+
+---
+
+## ⚙️ How it works
 
 ```mermaid
 flowchart LR
-    A[Search: niche + city] --> B{Source}
-    B -->|Google Maps| C[Playwright: scroll results, open each listing]
-    B -->|YellowPages| D[Playwright: read result pages]
-    B -->|OpenStreetMap| E[Overpass API: no browser]
-    C --> F[Common lead format]
+    A["🔎 Search<br/>niche + city"] --> B{"Source"}
+    B -->|Google Maps| C["🎭 Playwright<br/>scroll results,<br/>open each listing"]
+    B -->|YellowPages| D["🎭 Playwright<br/>read result pages"]
+    B -->|OpenStreetMap| E["🌍 Overpass API<br/>no browser"]
+    C --> F["📋 Common<br/>lead format"]
     D --> F
     E --> F
-    F --> G[Verify: dedupe, phone, website, email + MX]
-    G --> H[Score: HOT / WARM / COLD]
-    H --> I[CSV / Excel / admin panel]
+    F --> G["✅ Verify<br/>dedupe · phone ·<br/>website · email + MX"]
+    G --> H["🔥 Score<br/>HOT / WARM / COLD"]
+    H --> I["📤 CSV · Excel ·<br/>admin panel"]
 ```
 
-## Quick start (Windows)
+<details>
+<summary><b>Architecture</b> (click to open)</summary>
 
-1. Install **Python 3.10+** from python.org (tick **"Add Python to PATH"**).
-2. Download this repo (green **Code** button → **Download ZIP**) and unzip it.
-3. Open a terminal in the folder (type `cmd` in the folder's address bar) and run once:
+```mermaid
+flowchart TB
+    subgraph UI["Your browser · http://127.0.0.1:8765"]
+        P["panel.html<br/>form · filters · live view · results"]
+    end
+    subgraph Local["Your computer"]
+        S["admin_panel.py<br/>local web server (standard library)"]
+        SRC["sources.py<br/>google_maps · osm · yellowpages"]
+        CORE["maps_leads.py<br/>scraper · verify · score · export"]
+        R[("runs/<br/>meta · results · CSV · Excel · log")]
+        CLI["Command line<br/>python maps_leads.py ..."]
+    end
+    W["Websites of the businesses"]
+    G["Google Maps / YellowPages"]
+    O["Nominatim + Overpass API"]
 
-   ```
-   pip install -r requirements.txt
-   python -m playwright install chromium
-   ```
+    P <-->|"start · stop · state · frames"| S
+    S --> SRC
+    CLI --> SRC
+    SRC --> CORE
+    SRC -->|Playwright| G
+    SRC -->|HTTPS| O
+    CORE -->|"website + email checks"| W
+    S --> R
+```
 
-4. Double-click **`start_panel.bat`**. Your browser opens the admin panel.
+</details>
 
-macOS / Linux: same commands with `python3`, then `python3 admin_panel.py`.
+---
 
-## Admin panel
+## 🚀 Quick start (Windows)
+
+> **You need:** Python 3.10 or newer. Nothing else to buy or sign up for.
+
+**1.** Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
+
+**2.** Get the code: green **Code** button → **Download ZIP**, then unzip. Or:
+
+```bash
+git clone https://github.com/KING-OF-FLAME/maps-lead-extractor.git
+cd maps-lead-extractor
+```
+
+**3.** Install once (in the folder, type `cmd` in the address bar to open a terminal):
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+**4.** Double-click **`start_panel.bat`**. The admin panel opens in your browser. 🎉
+
+<details>
+<summary>macOS / Linux</summary>
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m playwright install chromium
+python3 admin_panel.py
+```
+
+</details>
+
+---
+
+## 🖥️ Admin panel
 
 | Area | What you get |
 |---|---|
-| New search | source, niche, location, country (for phone checks), max listings, speed, website/email checks on/off, fast mode |
-| How to watch it | **Live view here in the panel** (hidden browser, frames streamed to the panel) · **Real Chrome window on screen + live view** (uses your installed Google Chrome, else Playwright's Chromium) · **Background only** (lightest) |
-| What it's doing | current step, progress bar (e.g. 12 / 30), current page URL, a "Just picked up" card with the last lead |
-| Live log | every step, with phones, websites and emails highlighted and **NO WEBSITE** in red |
-| Filters | min/max rating, min/max reviews, website (none / social only / weak / has one), valid or mobile phone, email / MX email, HOT·WARM·COLD, verified only, hide closed, search |
-| Results | sortable table, Download filtered CSV, full CSV, Excel |
-| Past runs | every run saved in `runs/`, click to reopen |
+| **New search** | source, niche, location, country (for phone checks), max listings, speed, website/email checks on/off, fast mode |
+| **How to watch it** | 👁️ *Live view in the panel* (hidden browser, frames streamed to the panel) · 🪟 *Real Chrome window + live view* (your installed Google Chrome, else Playwright's Chromium) · 🌙 *Background only* (lightest) |
+| **What it's doing** | current step, progress bar (e.g. 12 / 30), current page URL, a **Just picked up** card with the last lead |
+| **Live log** | every step, phones, websites and emails highlighted, **NO WEBSITE** in red |
+| **Filters** | min/max rating, min/max reviews, website (none / social only / weak / has one), valid or mobile phone, email / MX email, HOT·WARM·COLD, verified only, hide closed, search |
+| **Results** | sortable table · Download filtered CSV · full CSV · Excel |
+| **Past runs** | every run saved in `runs/`, click to reopen |
 
-The panel listens on `127.0.0.1` only, so nothing is reachable from other devices. Use another port with `python admin_panel.py 8800`.
+> 🔒 The panel listens on `127.0.0.1` only, so other devices on your network can't reach it. Need another port? `python admin_panel.py 8800`
 
-## Command line
+---
+
+## ⌨️ Command line
 
 ```bash
 # Google Maps, India, 30 listings
@@ -102,9 +222,12 @@ python maps_leads.py "plumber" --location "Austin, TX" --country US --source yel
 # Only verified HOT/WARM prospects, slower and gentler
 python maps_leads.py "salon" --location "London" --country GB --only-prospects --slow 2
 
-# Re-run the checks on an earlier scrape without opening any browser
+# Re-run the checks on an earlier scrape, no browser needed
 python maps_leads.py verify leads_google_maps_dentist_in_pune_20261201_1430_raw.json --country IN
 ```
+
+<details>
+<summary><b>All options</b></summary>
 
 | Option | Meaning |
 |---|---|
@@ -112,7 +235,7 @@ python maps_leads.py verify leads_google_maps_dentist_in_pune_20261201_1430_raw.
 | `--max`, `-m` | listings to collect (default 30, capped at 120) |
 | `--country`, `-c` | 2-letter country for phone validation: `IN`, `GB`, `US`, `AU`, `AE` ... |
 | `--source`, `-s` | `google_maps` (default), `osm`, `yellowpages` |
-| `--mode` | `headless` (default, hidden) or `chrome` (real visible window); `--headful` = `--mode chrome` |
+| `--mode` | `headless` (default, hidden) or `chrome` (real visible window) · `--headful` = `--mode chrome` |
 | `--fast` | Google Maps only: don't open each listing (fewer requests, short address) |
 | `--slow 2` | multiply every delay |
 | `--xlsx` | also write a colour-coded Excel file |
@@ -120,50 +243,71 @@ python maps_leads.py verify leads_google_maps_dentist_in_pune_20261201_1430_raw.
 | `--only-prospects` | keep only verified HOT and WARM leads |
 | `--out`, `-o` | output CSV path |
 
-## Sources
+</details>
 
-| Source | Coverage | How | Data | Notes |
-|---|---|---|---|---|
-| Google Maps | worldwide | Playwright | name, category, address, phone, website, rating, reviews, WhatsApp, closed status | richest data; Google's Terms of Service do not allow scraping |
-| OpenStreetMap | worldwide | Nominatim + Overpass API | name, address, phone, website, email (sometimes), opening hours | open data under ODbL, credit **"© OpenStreetMap contributors"**; no ratings; fewer phones than Google |
-| YellowPages.com | USA | Playwright | name, categories, address, phone, website, rating, review count, years in business | use a location like `Austin, TX`; their terms do not allow scraping |
+---
 
-OpenStreetMap understands common niche words (dentist, doctor, clinic, pharmacy, vet, restaurant, cafe, bar, gym, salon, spa, hotel, lawyer, accountant, real estate, plumber, electrician, mechanic, florist, optician, school ...). Anything else is matched against business names.
+## 🌍 Sources
 
-**Checked and not included** (they block automated browsers or hide contacts behind a login): Yell.com, Justdial, IndiaMART. Adding a source is one function in `sources.py` that returns rows in the common format.
+| | Source | Coverage | How | You get | Notes |
+|---|---|---|---|---|---|
+| 🟠 | **Google Maps** | worldwide | Playwright | name, category, address, phone, website, rating, reviews, WhatsApp, closed status | richest data · Google's Terms of Service do not allow scraping |
+| 🟢 | **OpenStreetMap** | worldwide | Nominatim + Overpass API | name, address, phone, website, email (sometimes), opening hours | open data (ODbL), credit **© OpenStreetMap contributors** · no ratings · fewer phones |
+| 🟡 | **YellowPages.com** | USA | Playwright | name, categories, address, phone, website, rating, review count, years in business | use a location like `Austin, TX` · their terms do not allow scraping |
 
-## What "verified" means
+<details>
+<summary>OpenStreetMap niche words</summary>
 
-Every lead goes through these checks:
+`dentist` · `doctor` · `clinic` · `hospital` · `pharmacy` · `physio` · `vet` · `restaurant` · `cafe` · `bar` · `pub` · `bakery` · `gym` · `yoga` · `salon` · `barber` · `beauty` · `spa` · `hotel` · `lawyer` · `solicitor` · `accountant` · `real estate` · `insurance` · `plumber` · `electrician` · `carpenter` · `roofer` · `photographer` · `mechanic` · `car dealer` · `florist` · `optician` · `school` · `driving school` · `jeweller` · `furniture` · `boutique`
 
-1. **Duplicates removed**: same place, or same name + address. Branches sharing one phone are kept.
-2. **Phone**: parsed with Google's `libphonenumber` (via `phonenumbers`), checked valid for the country, formatted as E.164, typed as mobile / landline.
-3. **Closed businesses**: "permanently / temporarily closed" are flagged and never marked verified.
-4. **Website** (if any): status code or down, HTTPS, mobile viewport, copyright year, load time, platform (WordPress, Wix ...), parked / "coming soon" pages, Facebook / directory pages instead of a real site, free builder sites.
-5. **Email**: searched on the homepage and up to 3 contact/about pages (mailto links, Cloudflare-protected emails, `name [at] domain [dot] com`), then the email domain's **MX record** is checked. No email is ever sent.
+Any other word is matched against business names.
 
-`verified = yes` when the business is open and has a valid phone or an email whose domain has a mail server.
+</details>
 
-## Lead score
+**Checked and not included** (they block automated browsers or hide contacts behind a login): Yell.com · Justdial · IndiaMART.
+Adding a source is one function in `sources.py` that returns rows in the common format.
 
-| Signal | Points |
-|---|---|
-| No website | +50 |
-| Only a social / directory page | +45 |
-| Website down, broken or parked | +40 |
-| Free builder site | +15 |
-| Not mobile-friendly | +15 |
-| No HTTPS | +12 |
-| Looks outdated (copyright 3+ years old) | +10 |
-| Nearly empty page | +8 |
-| Slow (over 4 s) | +5 |
-| Valid phone | +10 |
-| Email with a working mail server | +10 |
-| Active business (20+ reviews) | +5 |
+---
 
-**HOT** 60+ · **WARM** 35-59 · **COLD** below 35 (capped at 100). The `score_reasons` column explains each score, handy for personalising outreach.
+## ✅ What "verified" means
 
-## Output columns
+| # | Check | What it does |
+|---|---|---|
+| 1 | 🧹 **Duplicates** | same place, or same name + address, removed. Branches sharing one phone are kept |
+| 2 | 📞 **Phone** | parsed with Google's libphonenumber (`phonenumbers`), valid for the country, E.164 format, mobile or landline |
+| 3 | 🚫 **Closed** | "permanently / temporarily closed" flagged and never marked verified |
+| 4 | 🌐 **Website** | loads or down, status code, HTTPS, mobile viewport, copyright year, load time, platform (WordPress, Wix ...), parked or "coming soon", Facebook / directory page instead of a real site, free builder site |
+| 5 | ✉️ **Email** | homepage + up to 3 contact/about pages (mailto, Cloudflare-protected emails, `name [at] domain [dot] com`), then the email domain's **MX record**. No email is ever sent |
+
+> `verified = yes` when the business is open **and** has a valid phone **or** an email whose domain has a mail server.
+
+---
+
+## 🔥 Lead score
+
+<img src="docs/images/score-scale.svg" alt="Score scale: COLD 0-34, WARM 35-59, HOT 60-100" width="100%">
+
+<table>
+<tr><th>Website signals</th><th>Points</th><th>Reachability signals</th><th>Points</th></tr>
+<tr><td>❌ No website</td><td><b>+50</b></td><td>📞 Valid phone</td><td><b>+10</b></td></tr>
+<tr><td>📘 Only a social / directory page</td><td><b>+45</b></td><td>✉️ Email with a working mail server</td><td><b>+10</b></td></tr>
+<tr><td>💥 Website down, broken or parked</td><td><b>+40</b></td><td>⭐ Active business (20+ reviews)</td><td><b>+5</b></td></tr>
+<tr><td>🧱 Free builder site</td><td><b>+15</b></td><td></td><td></td></tr>
+<tr><td>📱 Not mobile-friendly</td><td><b>+15</b></td><td></td><td></td></tr>
+<tr><td>🔓 No HTTPS</td><td><b>+12</b></td><td></td><td></td></tr>
+<tr><td>🕰️ Looks outdated (copyright 3+ years old)</td><td><b>+10</b></td><td></td><td></td></tr>
+<tr><td>📄 Nearly empty page</td><td><b>+8</b></td><td></td><td></td></tr>
+<tr><td>🐢 Slow (over 4 s)</td><td><b>+5</b></td><td></td><td></td></tr>
+</table>
+
+Capped at 100. The `score_reasons` column explains every score, e.g. *"no https; not mobile friendly; looks outdated; valid phone"*.
+
+---
+
+## 📊 Output columns
+
+<details>
+<summary><b>See all columns</b></summary>
 
 | Column | Meaning |
 |---|---|
@@ -176,37 +320,90 @@ Every lead goes through these checks:
 | `email_best`, `emails`, `email_mx`, `email_matches_site` | best public email, all found, MX check, same domain as the site? |
 | `maps_url`, `place_id`, `plus_code`, `source`, `years_in_business` | links and ids |
 
-## Project structure
+</details>
+
+---
+
+## 📁 Project structure
 
 ```
-maps_leads.py     CLI, Google Maps scraper, verification, scoring, CSV/Excel export
-sources.py        source plug-ins: Google Maps, OpenStreetMap, YellowPages
-admin_panel.py    local web server for the admin panel (Python standard library only)
-panel.html        the admin panel UI (plain HTML/CSS/JS, no CDN)
-start_panel.bat   Windows: double-click to open the panel
-run_example.bat   Windows: a sample command-line run
-requirements.txt  playwright, requests, beautifulsoup4, phonenumbers, dnspython, openpyxl
+maps-lead-extractor/
+├── maps_leads.py      # CLI · Google Maps scraper · verification · scoring · CSV/Excel export
+├── sources.py         # source plug-ins: Google Maps, OpenStreetMap, YellowPages
+├── admin_panel.py     # local web server for the panel (Python standard library only)
+├── panel.html         # the panel UI (plain HTML/CSS/JS, no CDN)
+├── start_panel.bat    # Windows: double-click to open the panel
+├── run_example.bat    # Windows: sample command-line run
+├── requirements.txt   # playwright · requests · beautifulsoup4 · phonenumbers · dnspython · openpyxl
+└── docs/images/       # README graphics and screenshots
 ```
 
-## Responsible use
+---
 
-- **Scraping Google Maps and YellowPages is against their Terms of Service.** Use small volumes (a few searches a day, `--max` 30-60, `--slow 2`) and at your own risk. OpenStreetMap is the terms-friendly option.
-- The tool **does not bypass** CAPTCHAs, "unusual traffic" pages or bot checks. If one appears, it stops. Wait a few hours and try again with fewer listings.
-- Respect the Nominatim and Overpass usage policies (light use, one search at a time).
-- Emails come only from public websites. If you contact businesses, follow your local rules: GDPR / PECR in the UK and EU, CAN-SPAM in the US (identify yourself, include an opt-out, honour it).
-- Lead files contain business contact details. They are git-ignored here, so keep them off public repos.
+## ⚖️ Responsible use
 
-## Troubleshooting
+> [!WARNING]
+> **Scraping Google Maps and YellowPages is against their Terms of Service.** Keep volume small (a few searches a day, `--max` 30-60, `--slow 2`) and use it at your own risk. OpenStreetMap is the terms-friendly option.
+
+- 🛑 The tool **does not bypass** CAPTCHAs, "unusual traffic" pages or bot checks. If one appears, it stops. Wait a few hours and try again with fewer listings.
+- 🌍 Respect the Nominatim and Overpass usage policies: light use, one search at a time.
+- ✉️ Emails come only from public websites. If you contact businesses, follow your local rules: GDPR / PECR in the UK and EU, CAN-SPAM in the US (identify yourself, include an opt-out, honour it).
+- 🔐 Lead files contain business contact details. They are git-ignored here, so keep them off public repos.
+
+---
+
+## 🛠️ Troubleshooting
+
+<details>
+<summary><b>Common problems and fixes</b></summary>
 
 | Problem | Fix |
 |---|---|
 | `Executable doesn't exist` | run `python -m playwright install chromium` |
-| 0 results from Google Maps | try `--mode chrome` (or the Chrome option in the panel) to see what Google shows; consent pages are handled, "unusual traffic" pages stop the run |
+| 0 results from Google Maps | try the **Real Chrome window** mode to see what Google shows. Consent pages are handled; "unusual traffic" pages stop the run |
 | Port 8765 busy | `python admin_panel.py 8800` |
 | Website / email columns empty | run without `--offline`; some sites block bots or load slowly |
 | OpenStreetMap "could not find the place" | add the country, e.g. `Leeds, UK` |
 | Google's layout changed | open an issue with a screenshot of the panel's live view |
 
-## License
+</details>
 
-[MIT](LICENSE). Map data from OpenStreetMap is © OpenStreetMap contributors, available under the Open Database License.
+---
+
+## 🗺️ Roadmap
+
+- [x] Google Maps scraper with verification and scoring
+- [x] Admin panel with live browser view and filters
+- [x] OpenStreetMap and YellowPages sources
+- [ ] More no-login sources
+- [ ] Real panel screenshots and a demo GIF
+- [ ] Optional scheduled runs
+
+---
+
+## 👤 Creator & Maintainer
+
+<table>
+<tr>
+<td width="110" align="center">
+<img src="https://github.com/KING-OF-FLAME.png" width="90" alt="Yash Raj" style="border-radius:50%">
+</td>
+<td>
+
+**Yash Raj**
+Creator & maintainer of Maps Lead Extractor
+
+[![GitHub](https://img.shields.io/badge/GitHub-KING--OF--FLAME-181717?logo=github)](https://github.com/KING-OF-FLAME)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-yash--developer-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yash-developer/)
+
+Found a bug or want a new source? [Open an issue](https://github.com/KING-OF-FLAME/maps-lead-extractor/issues). If this project helps you, please give it a ⭐.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE). Map data from OpenStreetMap is © OpenStreetMap contributors, available under the Open Database License.

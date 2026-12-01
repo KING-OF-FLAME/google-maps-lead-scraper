@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-label="Illustration of the admin panel layout with demo data">
+  <defs>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/></filter>
+  </defs>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1280" height="780" rx="14" fill="#f5f6f8"/>
+  <!-- header -->
+  <rect width="1280" height="52" rx="14" fill="#ffffff"/><rect y="38" width="1280" height="14" fill="#ffffff"/>
+  <line x1="0" y1="52" x2="1280" y2="52" stroke="#e3e6eb"/>
+  <text x="22" y="33" font-size="18" font-weight="700" fill="#1d2330">Maps Lead Finder</text>
+  <text x="196" y="32" font-size="12" fill="#6b7280">20261201_164100_dentist_leeds</text>
+  <rect x="1160" y="15" width="98" height="24" rx="12" fill="#fff1e8"/><text x="1209" y="32" font-size="12" font-weight="700" fill="#e8590c" text-anchor="middle">running</text>
+
+  <!-- left column -->
+  <g filter="url(#sh)"><rect x="16" y="66" width="270" height="330" rx="10" fill="#fff" stroke="#e3e6eb"/></g>
+  <text x="32" y="90" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">NEW SEARCH</text>
+  <g font-size="11" fill="#6b7280">
+    <text x="32" y="112">Source</text><rect x="32" y="117" width="238" height="26" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="134" fill="#1d2330" font-size="12">Google Maps (worldwide)</text>
+    <text x="32" y="160">What (niche)</text><rect x="32" y="165" width="238" height="26" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="182" fill="#1d2330" font-size="12">dentist</text>
+    <text x="32" y="208">Where</text><rect x="32" y="213" width="238" height="26" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="230" fill="#1d2330" font-size="12">Leeds, UK</text>
+    <text x="32" y="256">How to watch it</text><rect x="32" y="261" width="238" height="26" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="278" fill="#1d2330" font-size="12">Live view here in the panel</text>
+    <rect x="32" y="300" width="12" height="12" rx="2" fill="#e8590c"/><text x="52" y="310" fill="#1d2330" font-size="12">Check websites, emails &amp; MX</text>
+  </g>
+  <rect x="32" y="330" width="114" height="34" rx="7" fill="#e8590c"/><text x="89" y="352" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Start</text>
+  <rect x="156" y="330" width="114" height="34" rx="7" fill="#f5f6f8" stroke="#e3e6eb"/><text x="213" y="352" font-size="13" fill="#c92a2a" text-anchor="middle">Stop</text>
+
+  <g filter="url(#sh)"><rect x="16" y="410" width="270" height="354" rx="10" fill="#fff" stroke="#e3e6eb"/></g>
+  <text x="32" y="434" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">FILTERS</text>
+  <g font-size="11" fill="#6b7280">
+    <text x="32" y="456">Min rating</text><rect x="32" y="461" width="112" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="477" fill="#1d2330" font-size="12">4.0</text>
+    <text x="158" y="456">Min reviews</text><rect x="158" y="461" width="112" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="168" y="477" fill="#1d2330" font-size="12">10</text>
+    <text x="32" y="504">Website</text><rect x="32" y="509" width="238" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="525" fill="#1d2330" font-size="12">Any</text>
+    <text x="32" y="552">Phone</text><rect x="32" y="557" width="238" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="573" fill="#1d2330" font-size="12">Valid phone</text>
+    <text x="32" y="600">Email</text><rect x="32" y="605" width="238" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="42" y="621" fill="#1d2330" font-size="12">Any</text>
+    <text x="32" y="648">Lead label</text>
+    <rect x="32" y="655" width="12" height="12" rx="2" fill="#e8590c"/><text x="50" y="665" fill="#1d2330" font-size="12">HOT</text>
+    <rect x="96" y="655" width="12" height="12" rx="2" fill="#e8590c"/><text x="114" y="665" fill="#1d2330" font-size="12">WARM</text>
+    <rect x="170" y="655" width="12" height="12" rx="2" fill="none" stroke="#adb5bd"/><text x="188" y="665" fill="#1d2330" font-size="12">COLD</text>
+    <rect x="32" y="684" width="12" height="12" rx="2" fill="#e8590c"/><text x="50" y="694" fill="#1d2330" font-size="12">Verified only</text>
+    <rect x="32" y="708" width="12" height="12" rx="2" fill="#e8590c"/><text x="50" y="718" fill="#1d2330" font-size="12">Hide closed businesses</text>
+  </g>
+
+  <!-- live browser card -->
+  <g filter="url(#sh)"><rect x="300" y="66" width="964" height="372" rx="10" fill="#fff" stroke="#e3e6eb"/></g>
+  <text x="316" y="90" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">LIVE BROWSER</text>
+  <rect x="316" y="100" width="560" height="300" rx="8" fill="#0d0f13"/>
+  <!-- fake maps page inside -->
+  <rect x="326" y="110" width="200" height="280" rx="4" fill="#ffffff"/>
+  <rect x="526" y="110" width="340" height="280" rx="4" fill="#e9eef2"/>
+  <path d="M526 300 C600 260 700 280 866 200" stroke="#ffffff" stroke-width="10" fill="none"/>
+  <path d="M640 110 C660 200 720 260 760 390" stroke="#ffffff" stroke-width="7" fill="none"/>
+  <rect x="540" y="160" width="60" height="44" fill="#d3e5d0"/><rect x="780" y="300" width="70" height="60" fill="#d3e5d0"/>
+  <g fill="#e8590c"><circle cx="700" cy="190" r="7"/><circle cx="610" cy="250" r="7"/><circle cx="800" cy="260" r="7"/><circle cx="740" cy="330" r="7"/></g>
+  <g font-size="9">
+    <rect x="376" y="118" width="142" height="16" rx="8" fill="#f1f3f4"/><text x="384" y="130" fill="#5f6368">dentist in Leeds, UK</text>
+    <rect x="334" y="142" width="184" height="50" fill="#fff"/>
+    <text x="338" y="156" font-weight="700" fill="#202124">Example Dental Care</text><text x="338" y="169" fill="#5f6368">4.8 (212) · Dentist</text><text x="338" y="182" fill="#5f6368">Open · 0113 000 0001</text>
+    <rect x="332" y="198" width="188" height="56" fill="#fff" stroke="#e8590c" stroke-width="2.5"/>
+    <text x="338" y="214" font-weight="700" fill="#202124">Sample Smile Clinic</text><text x="338" y="227" fill="#5f6368">4.9 (88) · Dental clinic</text><text x="338" y="240" fill="#5f6368">Open · 0113 000 0002</text>
+    <text x="338" y="276" font-weight="700" fill="#202124">Demo Family Dentists</text><text x="338" y="289" fill="#5f6368">4.6 (41) · Dentist</text><text x="338" y="302" fill="#5f6368">Closes 6 PM</text>
+    <text x="338" y="330" font-weight="700" fill="#202124">Placeholder Orthodontics</text><text x="338" y="343" fill="#5f6368">5.0 (19) · Orthodontist</text>
+  </g>
+  <rect x="326" y="110" width="44" height="18" rx="9" fill="#000" fill-opacity="0.6"/><circle cx="337" cy="119" r="3.5" fill="#fa5252"/><text x="344" y="123" font-size="9" fill="#fff">LIVE</text>
+  <text x="316" y="420" font-size="11" fill="#6b7280" font-family="Consolas, Menlo, monospace">https://www.google.com/maps/search/dentist+in+Leeds,+UK?hl=en</text>
+
+  <text x="896" y="90" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">WHAT IT'S DOING</text>
+  <text x="896" y="120" font-size="16" font-weight="700" fill="#1d2330">Reading listings</text>
+  <text x="896" y="142" font-size="12" fill="#6b7280">Sample Smile Clinic</text>
+  <rect x="896" y="156" width="352" height="8" rx="4" fill="#e9ecef"/><rect x="896" y="156" width="141" height="8" rx="4" fill="#e8590c"/>
+  <text x="896" y="180" font-size="11" fill="#6b7280">12 / 30</text>
+  <rect x="896" y="196" width="352" height="150" rx="8" fill="#fff1e8" stroke="#e8590c" stroke-dasharray="5 4"/>
+  <g font-size="12" fill="#1d2330">
+    <text x="910" y="218" font-weight="700">Just picked up</text>
+    <text x="910" y="240">Sample Smile Clinic</text>
+    <text x="910" y="260">Phone: 0113 000 0002</text>
+    <text x="910" y="280" fill="#c92a2a" font-weight="700">Website: NO WEBSITE</text>
+    <text x="910" y="300">Rating: 4.9 (88 reviews) · Dental clinic</text>
+    <text x="910" y="320" fill="#6b7280" font-size="11">Example Road, Leeds</text>
+  </g>
+
+  <!-- log -->
+  <g filter="url(#sh)"><rect x="300" y="452" width="964" height="120" rx="10" fill="#fff" stroke="#e3e6eb"/></g>
+  <text x="316" y="476" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">LIVE LOG</text>
+  <rect x="316" y="484" width="932" height="76" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/>
+  <g font-size="11" font-family="Consolas, Menlo, monospace" fill="#1d2330">
+    <text x="326" y="502">16:41:12  [maps] 10/30 Example Dental Care | <tspan fill="#e8590c">0113 000 0001</tspan> | <tspan fill="#e8590c">https://example-dental.test/</tspan></text>
+    <text x="326" y="520">16:41:15  [maps] 11/30 Demo Family Dentists | <tspan fill="#e8590c">0113 000 0003</tspan> | <tspan fill="#e8590c">http://demo-family.test/</tspan></text>
+    <text x="326" y="538">16:41:18  [maps] 12/30 Sample Smile Clinic | <tspan fill="#e8590c">0113 000 0002</tspan> | <tspan fill="#c92a2a" font-weight="700">NO WEBSITE</tspan></text>
+    <text x="326" y="556" fill="#6b7280">16:41:19  [maps] reading listing 13 ...</text>
+  </g>
+
+  <!-- results -->
+  <g filter="url(#sh)"><rect x="300" y="586" width="964" height="178" rx="10" fill="#fff" stroke="#e3e6eb"/></g>
+  <text x="316" y="610" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">RESULTS</text>
+  <text x="390" y="610" font-size="11" fill="#6b7280">3 of 12</text>
+  <rect x="1032" y="596" width="140" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="1102" y="612" font-size="11" fill="#1d2330" text-anchor="middle">Download filtered CSV</text>
+  <rect x="1180" y="596" width="68" height="24" rx="6" fill="#f5f6f8" stroke="#e3e6eb"/><text x="1214" y="612" font-size="11" fill="#1d2330" text-anchor="middle">Excel</text>
+  <g font-size="11" fill="#6b7280" font-weight="600">
+    <text x="320" y="642">Label</text><text x="380" y="642">Score</text><text x="440" y="642">Business</text><text x="640" y="642">Phone</text><text x="770" y="642">Website</text><text x="930" y="642">Rating</text><text x="990" y="642">Why</text>
+  </g>
+  <line x1="316" y1="650" x2="1248" y2="650" stroke="#e3e6eb"/>
+  <g font-size="12" fill="#1d2330">
+    <rect x="318" y="660" width="40" height="18" rx="4" fill="#ffd8d8"/><text x="338" y="673" font-size="10" font-weight="700" text-anchor="middle">HOT</text>
+    <text x="380" y="674">65</text><text x="440" y="674" font-weight="700">Sample Smile Clinic</text><text x="640" y="674">0113 000 0002</text><text x="770" y="674" fill="#c92a2a" font-weight="700">none</text><text x="930" y="674">4.9</text><text x="990" y="674" fill="#6b7280" font-size="11">no website; valid phone; active</text>
+    <line x1="316" y1="686" x2="1248" y2="686" stroke="#f1f3f5"/>
+    <rect x="318" y="694" width="40" height="18" rx="4" fill="#ffd8d8"/><text x="338" y="707" font-size="10" font-weight="700" text-anchor="middle">HOT</text>
+    <text x="380" y="708">62</text><text x="440" y="708" font-weight="700">Demo Family Dentists</text><text x="640" y="708">0113 000 0003</text><text x="770" y="708" fill="#e8590c">demo-family.test</text><text x="930" y="708">4.6</text><text x="990" y="708" fill="#6b7280" font-size="11">no https; not mobile friendly; outdated</text>
+    <line x1="316" y1="720" x2="1248" y2="720" stroke="#f1f3f5"/>
+    <rect x="318" y="728" width="40" height="18" rx="4" fill="#fff3bf"/><text x="338" y="741" font-size="10" font-weight="700" text-anchor="middle">WARM</text>
+    <text x="380" y="742">45</text><text x="440" y="742" font-weight="700">Placeholder Orthodontics</text><text x="640" y="742">0113 000 0004</text><text x="770" y="742" fill="#e8590c">facebook.com/…</text><text x="930" y="742">5.0</text><text x="990" y="742" fill="#6b7280" font-size="11">only a social page; valid phone</text>
+  </g>
+  <text x="1264" y="776" font-size="10" fill="#adb5bd" text-anchor="end">Illustration of the panel layout · demo data, not a real search</text>
+  </g>
+</svg>

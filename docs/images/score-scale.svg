@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-label="Lead score scale: COLD 0 to 34, WARM 35 to 59, HOT 60 to 100">
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <rect x="20" y="30" width="306" height="36" rx="8" fill="#ced4da"/>
+    <rect x="326" y="30" width="225" height="36" fill="#ffd43b"/>
+    <rect x="551" y="30" width="329" height="36" rx="8" fill="#ff6b6b"/>
+    <rect x="540" y="30" width="20" height="36" fill="#ff6b6b"/>
+    <text x="173" y="54" font-size="16" font-weight="700" fill="#343a40" text-anchor="middle">COLD</text>
+    <text x="438" y="54" font-size="16" font-weight="700" fill="#5c3d00" text-anchor="middle">WARM</text>
+    <text x="715" y="54" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">HOT</text>
+    <g font-size="13" fill="#868e96" text-anchor="middle">
+      <text x="20" y="88">0</text><text x="326" y="88">35</text><text x="551" y="88">60</text><text x="880" y="88">100</text>
+    </g>
+    <text x="450" y="112" font-size="13" fill="#868e96" text-anchor="middle">Higher score = needs a website more AND is easy to reach</text>
+    <text x="20" y="20" font-size="13" fill="#868e96">Lead score</text>
+  </g>
+</svg>
