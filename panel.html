@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Finder Panel</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --panel: #ffffff; --text: #1d2330; --muted: #6b7280; --line: #e3e6eb;
+    --accent: #e8590c; --accent-soft: #fff1e8; --ok: #2f9e44; --warn: #f08c00; --bad: #c92a2a;
+    --hot: #ffd8d8; --warm: #fff3bf; --cold: #eceef1; --mono: Consolas, "Cascadia Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161b; --panel: #1d2027; --text: #e7e9ee; --muted: #9aa1ad; --line: #2e333d;
+      --accent-soft: #3a2416; --hot: #4a2226; --warm: #45391a; --cold: #2a2e36;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .pill { margin-left: auto; padding: 4px 10px; border-radius: 99px; font-size: 12px; background: var(--cold); }
+  header .pill.run { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  main { display: grid; grid-template-columns: 300px 1fr; gap: 14px; padding: 14px 16px; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 3px; }
+  input[type=text], input[type=number], select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); font: inherit; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); margin: 7px 0; }
+  button { font: inherit; padding: 8px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  .btns { display: flex; gap: 8px; margin-top: 12px; }
+  .btns button { flex: 1; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .center { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .live { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 14px; }
+  @media (max-width: 1300px) { .live { grid-template-columns: 1fr; } }
+  .screen { position: relative; background: #0d0f13; border-radius: 8px; overflow: hidden; aspect-ratio: 1366 / 900; display: flex; align-items: center; justify-content: center; }
+  .screen img { width: 100%; height: 100%; object-fit: contain; display: none; }
+  .screen .empty { color: #9aa1ad; font-size: 13px; padding: 20px; text-align: center; }
+  .screen .dot { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,.6); color: #fff; padding: 3px 9px; border-radius: 99px; font-size: 12px; display: none; }
+  .screen .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #fa5252; margin-right: 6px; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .2; } }
+  .urlbar { margin-top: 8px; font: 12px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stage { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .current { color: var(--muted); margin-bottom: 10px; min-height: 19px; word-break: break-word; }
+  .bar { height: 8px; background: var(--cold); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+  .count { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .picked { margin-top: 12px; border: 1px dashed var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 10px; font-size: 13px; display: none; }
+  .picked b { display: block; margin-bottom: 4px; }
+  .picked div { word-break: break-all; }
+  .log { height: 210px; overflow: auto; font: 12px/1.45 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; white-space: pre-wrap; word-break: break-word; }
+  .log .err { color: var(--bad); font-weight: 600; }
+  .log .done { color: var(--ok); font-weight: 600; }
+  .log mark { background: var(--accent-soft); color: var(--accent); padding: 0 2px; border-radius: 3px; }
+  .log mark.nosite { background: var(--hot); color: var(--bad); font-weight: 700; }
+  .tablebar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .tablebar input[type=text] { width: 220px; }
+  .tablebar .grow { flex: 1; }
+  .tablewrap { overflow: auto; max-height: 560px; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--panel); cursor: pointer; white-space: nowrap; font-size: 12px; color: var(--muted); }
+  th.sorted { color: var(--accent); }
+  td a { color: var(--accent); text-decoration: none; }
+  td.small { font-size: 12px; color: var(--muted); max-width: 260px; }
+  .lbl { padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 11px; }
+  .HOT { background: var(--hot); } .WARM { background: var(--warm); } .COLD { background: var(--cold); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .runs { max-height: 220px; overflow: auto; }
+  .runs div { padding: 6px 4px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+  .runs div:hover { background: var(--bg); }
+  .runs small { color: var(--muted); display: block; }
+  .labels { display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Maps Lead Finder</h1>
+  <span class="muted" id="runInfo"></span>
+  <span class="pill" id="statusPill">idle</span>
+</header>
+<main>
+  <div class="side">
+    <div class="card">
+      <h2>New search</h2>
+      <label>Source</label>
+      <select id="source">
+        <option value="google_maps">Google Maps (worldwide)</option>
+        <option value="osm">OpenStreetMap (worldwide, free open data)</option>
+        <option value="yellowpages">YellowPages.com (USA only)</option>
+      </select>
+      <label>What (niche)</label>
+      <input type="text" id="q" placeholder="dentist" value="dentist">
+      <label>Where</label>
+      <input type="text" id="loc" placeholder="London, Pune, Austin TX ...">
+      <div class="row2">
+        <div><label>Country (phones)</label>
+          <select id="country"><option>GB</option><option>US</option><option selected>IN</option><option>AU</option><option>CA</option><option>AE</option><option>IE</option><option>NZ</option><option>SG</option></select></div>
+        <div><label>Max listings</label><input type="number" id="max" value="30" min="5" max="120"></div>
+      </div>
+      <label>Speed</label>
+      <select id="slow"><option value="1">Normal</option><option value="1.6">Careful (slower, safer)</option><option value="2.5">Very careful</option></select>
+      <div class="check"><input type="checkbox" id="verify" checked><span>Check websites, emails &amp; MX</span></div>
+      <div class="check"><input type="checkbox" id="fast"><span>Fast mode (don't open each listing)</span></div>
+      <label>How to watch it</label>
+      <select id="view">
+        <option value="live">Live view here in the panel</option>
+        <option value="chrome">Real Chrome window on screen + live view</option>
+        <option value="background">Background only (lightest, no live view)</option>
+      </select>
+      <div class="muted" style="margin-top:6px">Prefer the command line? <code>python maps_leads.py "dentist" -l "Leeds" --mode chrome</code></div>
+      <div class="btns">
+        <button class="primary" id="startBtn">Start</button>
+        <button class="danger" id="stopBtn" disabled>Stop</button>
+      </div>
+      <div class="muted" id="formMsg" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Filters</h2>
+      <div class="row2">
+        <div><label>Min rating</label><input type="number" id="fMinRating" step="0.1" min="0" max="5" placeholder="any"></div>
+        <div><label>Max rating</label><input type="number" id="fMaxRating" step="0.1" min="0" max="5" placeholder="any"></div>
+      </div>
+      <div class="row2">
+        <div><label>Min reviews</label><input type="number" id="fMinRev" min="0" placeholder="any"></div>
+        <div><label>Max reviews</label><input type="number" id="fMaxRev" min="0" placeholder="any"></div>
+      </div>
+      <label>Website</label>
+      <select id="fSite">
+        <option value="">Any</option>
+        <option value="nosite">No real website (none / only Facebook etc.)</option>
+        <option value="none">No website at all</option>
+        <option value="weak">Weak website (no https, not mobile, old, broken ...)</option>
+        <option value="has">Has a website</option>
+      </select>
+      <label>Phone</label>
+      <select id="fPhone"><option value="">Any</option><option value="valid">Valid phone</option><option value="mobile">Mobile only</option></select>
+      <label>Email</label>
+      <select id="fEmail"><option value="">Any</option><option value="has">Has email</option><option value="mx">Email with working mail server (MX)</option></select>
+      <label>Lead label</label>
+      <div class="labels">
+        <label class="check"><input type="checkbox" class="fLbl" value="HOT" checked>HOT</label>
+        <label class="check"><input type="checkbox" class="fLbl" value="WARM" checked>WARM</label>
+        <label class="check"><input type="checkbox" class="fLbl" value="COLD" checked>COLD</label>
+      </div>
+      <div class="check"><input type="checkbox" id="fVerified"><span>Verified only</span></div>
+      <div class="check"><input type="checkbox" id="fOpen" checked><span>Hide closed businesses</span></div>
+      <div class="btns"><button id="resetFilters">Reset filters</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Past runs</h2>
+      <div class="runs" id="runs"><span class="muted">none yet</span></div>
+    </div>
+  </div>
+
+  <div class="center">
+    <div class="card">
+      <div class="live">
+        <div>
+          <h2>Live browser</h2>
+          <div class="screen">
+            <img id="frame" alt="live view of the scraping browser">
+            <div class="dot" id="liveDot">LIVE</div>
+            <div class="empty" id="frameEmpty">Start a search. You'll watch the browser here as it opens Google Maps, scrolls the results and reads each listing. Orange boxes show what it is picking up.</div>
+          </div>
+          <div class="urlbar" id="pageUrl">&nbsp;</div>
+        </div>
+        <div>
+          <h2>What it's doing</h2>
+          <div class="stage" id="stage">Idle</div>
+          <div class="current" id="current"></div>
+          <div class="bar"><div id="barFill"></div></div>
+          <div class="count" id="count"></div>
+          <div class="picked" id="picked"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live log</h2>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card">
+      <div class="tablebar">
+        <h2 style="margin:0">Results</h2>
+        <span class="muted" id="resCount"></span>
+        <span class="grow"></span>
+        <input type="text" id="search" placeholder="Search name, address, email ...">
+        <button id="dlFiltered">Download filtered CSV</button>
+        <button id="dlCsv" disabled>Full CSV</button>
+        <button id="dlXlsx" disabled>Excel</button>
+      </div>
+      <div class="tablewrap"><table id="table"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let logOffset = 0, rowsOffset = 0, rowsVer = -1, frameVer = -1;
+let rows = [], viewRunId = "", liveRunId = "", running = false;
+let sortKey = "score", sortDir = -1;
+
+const COLS = [
+  ["lead_label", "Label"], ["score", "Score"], ["name", "Business"], ["phone", "Phone"],
+  ["website", "Website"], ["email_best", "Email"], ["rating", "Rating"], ["reviews", "Reviews"],
+  ["site_issues", "Website issues"], ["score_reasons", "Why"], ["address", "Address"], ["source", "Source"], ["maps_url", "Link"],
+];
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function safeHref(u) { return /^https?:\/\//i.test(u || "") ? esc(u) : ""; }
+function num(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
+
+// ---------- live polling
+async function poll() {
+  try {
+    const r = await fetch(`/api/state?log=${logOffset}&rows=${rowsOffset}`);
+    const s = await r.json();
+    running = s.running;
+    $("statusPill").textContent = s.running ? "running" : (s.progress.stage || "idle");
+    $("statusPill").className = "pill" + (s.running ? " run" : "");
+    $("startBtn").disabled = s.running;
+    $("stopBtn").disabled = !s.running;
+    $("liveDot").style.display = s.running ? "block" : "none";
+    if (s.run_id) { liveRunId = s.run_id; $("runInfo").textContent = s.run_id; }
+
+    const p = s.progress || {};
+    $("stage").textContent = (p.stage || "idle").replace(/^./, c => c.toUpperCase());
+    $("current").textContent = p.current || "";
+    const pct = p.total ? Math.min(100, Math.round(100 * p.done / p.total)) : 0;
+    $("barFill").style.width = pct + "%";
+    $("count").textContent = p.total ? `${p.done} / ${p.total}` : "";
+    $("pageUrl").textContent = p.page_url || p.url || " ";
+
+    if (s.frame_ver !== frameVer && s.frame_ver > 0) {
+      frameVer = s.frame_ver;
+      const img = $("frame");
+      img.src = `/api/frame.jpg?v=${frameVer}`;
+      img.style.display = "block"; $("frameEmpty").style.display = "none";
+    }
+
+    if (s.logs.length) {
+      if (s.log_from === 0 && logOffset > 0) $("log").innerHTML = "";
+      appendLogs(s.logs);
+      logOffset = s.log_from + s.logs.length;
+    }
+
+    if (s.last_row) showPicked(s.last_row);
+
+    // live rows only when looking at the live run
+    if (!viewRunId || viewRunId === liveRunId) {
+      if (s.rows_ver !== rowsVer) { rowsVer = s.rows_ver; rowsOffset = 0; rows = []; if (s.rows_from === 0) rows = s.rows; rowsOffset = s.rows_total; render(); }
+      else if (s.rows.length) { rows = rows.concat(s.rows); rowsOffset = s.rows_from + s.rows.length; render(); }
+      viewRunId = liveRunId;
+      $("dlCsv").disabled = $("dlXlsx").disabled = s.running || !liveRunId;
+    }
+    if (!s.running && wasRunning) loadRuns();
+    wasRunning = s.running;
+  } catch (e) { $("statusPill").textContent = "panel closed?"; }
+  setTimeout(poll, running ? 700 : 1500);
+}
+let wasRunning = false;
+
+function appendLogs(lines) {
+  const box = $("log");
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  for (const line of lines) {
+    let h = esc(line)
+      .replace(/(\+?\(?\d[\d\s\-()]{7,}\d)/g, "<mark>$1</mark>")
+      .replace(/(https?:\/\/[^\s|]+)/g, "<mark>$1</mark>")
+      .replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g, "<mark>$1</mark>")
+      .replace(/NO WEBSITE/g, '<mark class="nosite">NO WEBSITE</mark>');
+    const div = document.createElement("div");
+    if (/ERROR|failed|blocked/i.test(line)) div.className = "err";
+    if (/finished:/.test(line)) div.className = "done";
+    div.innerHTML = h;
+    box.appendChild(div);
+  }
+  while (box.childNodes.length > 1500) box.removeChild(box.firstChild);
+  if (atBottom) box.scrollTop = box.scrollHeight;
+}
+
+function showPicked(r) {
+  const el = $("picked");
+  el.style.display = "block";
+  el.innerHTML = `<b>Just picked up</b>
+    <div>${esc(r.name)}</div>
+    <div>📞 ${esc(r.phone || "no phone")}</div>
+    <div>🌐 ${r.website ? esc(r.website) : '<span style="color:var(--bad);font-weight:700">NO WEBSITE</span>'}</div>
+    <div>⭐ ${esc(r.rating || "-")} (${esc(r.reviews || 0)} reviews) · ${esc(r.category || "")}</div>
+    <div class="muted">${esc(r.address || "")}</div>`;
+}
+
+// ---------- filters + table
+function weakSite(r) {
+  const i = r.site_issues || "";
+  return r.site_kind === "free_builder" || /no_https|ssl|not_mobile|old_|http_|down|parked|slow|almost_empty|not_loading/.test(i) || r.site_status === "down";
+}
+function passes(r) {
+  const minR = num($("fMinRating").value), maxR = num($("fMaxRating").value);
+  const minV = num($("fMinRev").value), maxV = num($("fMaxRev").value);
+  const rating = num(r.rating), reviews = num(r.reviews) ?? 0;
+  if (minR !== null && (rating === null || rating < minR)) return false;
+  if (maxR !== null && rating !== null && rating > maxR) return false;
+  if (minV !== null && reviews < minV) return false;
+  if (maxV !== null && reviews > maxV) return false;
+  const kind = r.site_kind || (r.website ? "own_domain" : "none");
+  switch ($("fSite").value) {
+    case "nosite": if (!(kind === "none" || kind === "social_or_directory")) return false; break;
+    case "none": if (kind !== "none") return false; break;
+    case "weak": if (!r.website || kind === "social_or_directory" || !weakSite(r)) return false; break;
+    case "has": if (!r.website || kind === "social_or_directory") return false; break;
+  }
+  if ($("fPhone").value === "valid" && !(r.phone_valid === "yes" || (!r.phone_valid && r.phone))) return false;
+  if ($("fPhone").value === "mobile" && !/mobile/.test(r.phone_type || "")) return false;
+  if ($("fEmail").value === "has" && !r.email_best) return false;
+  if ($("fEmail").value === "mx" && r.email_mx !== "yes") return false;
+  const labels = [...document.querySelectorAll(".fLbl:checked")].map(x => x.value);
+  if (r.lead_label && !labels.includes(r.lead_label)) return false;
+  if ($("fVerified").checked && r.verified !== "yes") return false;
+  if ($("fOpen").checked && r.closed) return false;
+  const q = $("search").value.trim().toLowerCase();
+  if (q && !JSON.stringify([r.name, r.address, r.email_best, r.website, r.category, r.phone]).toLowerCase().includes(q)) return false;
+  return true;
+}
+function filtered() {
+  const out = rows.filter(passes);
+  out.sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    const nx = num(x), ny = num(y);
+    if (nx !== null && ny !== null) return (nx - ny) * sortDir;
+    return String(x ?? "").localeCompare(String(y ?? "")) * sortDir;
+  });
+  return out;
+}
+function render() {
+  const head = COLS.map(([k, t]) => `<th data-k="${k}" class="${k === sortKey ? "sorted" : ""}">${t}${k === sortKey ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("");
+  $("table").querySelector("thead").innerHTML = `<tr>${head}</tr>`;
+  const list = filtered();
+  $("resCount").textContent = `${list.length} of ${rows.length}`;
+  $("table").querySelector("tbody").innerHTML = list.map(r => `<tr>
+    <td>${r.lead_label ? `<span class="lbl ${esc(r.lead_label)}">${esc(r.lead_label)}</span>` : ""}</td>
+    <td>${esc(r.score ?? "")}</td>
+    <td><b>${esc(r.name)}</b><div class="muted">${esc(r.category || "")}${r.closed ? " · CLOSED" : ""}</div></td>
+    <td>${esc(r.phone || "")}${r.phone_valid ? `<div class="muted">${r.phone_valid === "yes" ? "valid" : "invalid"} ${esc(r.phone_type || "")}</div>` : ""}</td>
+    <td>${r.website ? `<a href="${safeHref(r.website)}" target="_blank" rel="noopener noreferrer">${esc(r.website.replace(/^https?:\/\/(www\.)?/, "").slice(0, 40))}</a>` : '<span style="color:var(--bad);font-weight:700">none</span>'}<div class="muted">${esc(r.site_kind || "")}</div></td>
+    <td>${esc(r.email_best || "")}${r.email_mx ? `<div class="muted">MX: ${esc(r.email_mx)}</div>` : ""}</td>
+    <td>${esc(r.rating || "")}</td>
+    <td>${esc(r.reviews || "")}</td>
+    <td class="small">${esc(r.site_issues || "")}</td>
+    <td class="small">${esc(r.score_reasons || "")}</td>
+    <td class="small">${esc(r.address || "")}</td>
+    <td class="small">${esc((r.source || "").replace("_", " "))}</td>
+    <td>${r.maps_url ? `<a href="${safeHref(r.maps_url)}" target="_blank" rel="noopener noreferrer">open</a>` : ""}</td>
+  </tr>`).join("");
+  document.querySelectorAll("#table th").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = (k === "name" ? 1 : -1); }
+    render();
+  });
+}
+
+function toCsv(list) {
+  const keys = ["source","lead_label","score","verified","name","category","phone","phone_e164","phone_valid","phone_type","whatsapp","website","site_kind","site_status","site_https","site_mobile_ready","site_copyright_year","site_issues","email_best","email_mx","emails","address","rating","reviews","closed","score_reasons","maps_url"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return "﻿" + keys.join(",") + "\n" + list.map(r => keys.map(k => q(r[k])).join(",")).join("\n");
+}
+$("dlFiltered").onclick = () => {
+  const blob = new Blob([toCsv(filtered())], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${viewRunId || "leads"}_filtered.csv`;
+  a.click();
+};
+$("dlCsv").onclick = () => { if (viewRunId) location.href = `/download/${viewRunId}/leads.csv`; };
+$("dlXlsx").onclick = () => { if (viewRunId) location.href = `/download/${viewRunId}/leads.xlsx`; };
+
+document.querySelectorAll(".side .card:nth-child(2) input, .side .card:nth-child(2) select, #search")
+  .forEach(el => el.addEventListener("input", render));
+$("resetFilters").onclick = () => {
+  ["fMinRating","fMaxRating","fMinRev","fMaxRev"].forEach(id => $(id).value = "");
+  ["fSite","fPhone","fEmail"].forEach(id => $(id).value = "");
+  document.querySelectorAll(".fLbl").forEach(x => x.checked = true);
+  $("fVerified").checked = false; $("fOpen").checked = true; $("search").value = "";
+  render();
+};
+
+// ---------- start / stop
+$("startBtn").onclick = async () => {
+  const body = {
+    query: $("q").value, location: $("loc").value, country: $("country").value,
+    max: parseInt($("max").value || "30", 10), slow: parseFloat($("slow").value),
+    verify: $("verify").checked, fast: $("fast").checked, source: $("source").value, view: $("view").value,
+  };
+  const r = await (await fetch("/api/start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})).json();
+  $("formMsg").textContent = r.ok ? (body.view === "background" ? "Started in the background." : body.view === "chrome" ? "Started. A Chrome window will open on your screen, and the live view is on the right." : "Started. Watch the live browser on the right.") : r.error;
+  if (r.ok && body.source === "osm") $("frameEmpty").textContent = "OpenStreetMap uses a free data API, no browser, so there is no live page to show. Watch the log and results.";
+  if (r.ok) { $("log").innerHTML = ""; logOffset = 0; rows = []; rowsOffset = 0; rowsVer = -1; frameVer = -1; viewRunId = r.run_id; liveRunId = r.run_id; render(); }
+};
+$("stopBtn").onclick = async () => { await fetch("/api/stop", {method: "POST"}); $("formMsg").textContent = "Stopping after the current step. Collected leads are kept."; };
+
+// ---------- past runs
+async function loadRuns() {
+  const list = await (await fetch("/api/runs")).json();
+  $("runs").innerHTML = list.length ? list.map(m => `<div data-id="${esc(m.id)}">${esc(m.full_query || m.query)}
+    <small>${esc((m.started || "").replace("T", " "))} · ${esc(m.status)}${m.count !== undefined ? ` · ${m.count} leads, ${m.hot || 0} HOT` : ""}</small></div>`).join("")
+    : '<span class="muted">none yet</span>';
+  document.querySelectorAll("#runs div").forEach(d => d.onclick = () => openRun(d.dataset.id));
+}
+async function openRun(id) {
+  const r = await (await fetch(`/api/runs/${encodeURIComponent(id)}`)).json();
+  viewRunId = id; rows = r.rows || []; render();
+  $("runInfo").textContent = `viewing ${id}`;
+  $("dlCsv").disabled = $("dlXlsx").disabled = false;
+}
+
+render(); loadRuns(); poll();
+</script>
+</body>
+</html>

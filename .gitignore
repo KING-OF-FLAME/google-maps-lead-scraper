@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# Lead data (real business contacts: keep it off GitHub)
+runs/
+leads_*.csv
+leads_*.xlsx
+*_raw.json
+*.csv
+*.xlsx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
